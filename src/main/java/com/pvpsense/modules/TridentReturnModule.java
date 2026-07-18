@@ -43,11 +43,6 @@ public class TridentReturnModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Показує шлях повернення ворожого лоялті-тризуба і попереджає звуком, якщо він летить крізь нас.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.tridentReturn;
 	}

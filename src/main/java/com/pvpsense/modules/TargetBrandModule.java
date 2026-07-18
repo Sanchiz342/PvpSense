@@ -48,11 +48,6 @@ public class TargetBrandModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Рахує твої удари по цілі; після N ударів — outline на ворозі + лічильник над головою.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.targetBrand;
 	}

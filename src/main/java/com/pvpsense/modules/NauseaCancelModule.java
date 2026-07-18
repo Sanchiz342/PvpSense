@@ -26,11 +26,6 @@ public class NauseaCancelModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Прибирає екранне спотворення від ефекту нудоти (Nausea).";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.nauseaCancel;
 	}

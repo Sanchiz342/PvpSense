@@ -36,11 +36,6 @@ public class FocusZoneModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Червона віньєтка по краях екрана при отриманні удару, згасає за пару секунд.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.focusZone;
 	}

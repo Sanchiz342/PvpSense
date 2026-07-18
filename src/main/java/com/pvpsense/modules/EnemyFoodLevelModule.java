@@ -6,6 +6,7 @@ import com.pvpsense.util.RenderUtil;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 
@@ -42,11 +43,6 @@ public class EnemyFoodLevelModule implements Module {
 	@Override
 	public String displayName() {
 		return "EnemyFoodLevel";
-	}
-
-	@Override
-	public String description() {
-		return "Оцінює рівень голоду ворога за поведінкою (їда/реген/спринт) — приблизно, не точно.";
 	}
 
 	@Override
@@ -89,7 +85,7 @@ public class EnemyFoodLevelModule implements Module {
 			// health went up without a regen effect → food is high enough for natural regen (>=18)
 			Float prev = lastHealth.get(uuid);
 			if (prev != null && other.getHealth() > prev + 0.01f
-					&& !other.hasStatusEffect(net.minecraft.entity.effect.StatusEffects.REGENERATION)) {
+					&& !other.hasStatusEffect(StatusEffects.REGENERATION)) {
 				level = Level.HIGH;
 			}
 			lastHealth.put(uuid, other.getHealth());

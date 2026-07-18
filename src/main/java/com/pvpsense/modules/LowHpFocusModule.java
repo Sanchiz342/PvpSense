@@ -34,11 +34,6 @@ public class LowHpFocusModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Нижче 3 сердець ховає хотбар і смугу досвіду, щоб не відволікали в бою.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.lowHpFocus;
 	}

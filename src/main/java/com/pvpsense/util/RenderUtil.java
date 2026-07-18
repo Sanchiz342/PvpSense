@@ -16,6 +16,7 @@ import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
+import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -49,11 +50,12 @@ public final class RenderUtil {
 		matrices.translate(-cam.x, -cam.y, -cam.z);
 		VertexConsumer vc = context.consumers().getBuffer(RenderLayer.getLines());
 		Matrix4f pose = matrices.peek().getPositionMatrix();
+		Matrix3f normalMatrix = matrices.peek().getNormalMatrix();
 		Vector3f normal = new Vector3f((float) (to.x - from.x), (float) (to.y - from.y), (float) (to.z - from.z)).normalize();
 		vc.vertex(pose, (float) from.x, (float) from.y, (float) from.z).color(r, g, b, a)
-				.normal(matrices.peek().getNormalMatrix(), normal.x(), normal.y(), normal.z()).next();
+				.normal(normalMatrix, normal.x(), normal.y(), normal.z()).next();
 		vc.vertex(pose, (float) to.x, (float) to.y, (float) to.z).color(r, g, b, a)
-				.normal(matrices.peek().getNormalMatrix(), normal.x(), normal.y(), normal.z()).next();
+				.normal(normalMatrix, normal.x(), normal.y(), normal.z()).next();
 		matrices.pop();
 	}
 

@@ -26,6 +26,9 @@ public class PvpSenseScreen extends Screen {
 	private static final int FIELD_WIDTH = 160;
 	private static final int PANEL_TOP = 40;
 	private static final int LEFT_X = 20;
+	private static final int RIGHT_X = LEFT_X + NAME_WIDTH + TOGGLE_WIDTH + 40;
+	private static final int FIELD_TOP = PANEL_TOP + 16;
+	private static final int FIELD_SPACING = ROW_HEIGHT + 10;
 
 	private final PvpSenseMod mod;
 	private Module selected;
@@ -54,15 +57,14 @@ public class PvpSenseScreen extends Screen {
 
 		// left panel — module list, positioned by applyScroll() below
 		for (Module module : mod.moduleManager.all()) {
-			Module current = module;
-			ButtonWidget nameButton = ButtonWidget.builder(nameLabel(current), b -> {
-				selected = current;
+			ButtonWidget nameButton = ButtonWidget.builder(nameLabel(module), b -> {
+				selected = module;
 				this.clearAndInit();
 			}).dimensions(LEFT_X, PANEL_TOP, NAME_WIDTH, 20).build();
 
-			ButtonWidget toggleButton = ButtonWidget.builder(toggleLabel(current), b -> {
-				current.setEnabled(!current.isEnabled());
-				b.setMessage(toggleLabel(current));
+			ButtonWidget toggleButton = ButtonWidget.builder(toggleLabel(module), b -> {
+				module.setEnabled(!module.isEnabled());
+				b.setMessage(toggleLabel(module));
 			}).dimensions(LEFT_X + NAME_WIDTH + 4, PANEL_TOP, TOGGLE_WIDTH, 20).build();
 
 			this.addDrawableChild(nameButton);
@@ -74,15 +76,14 @@ public class PvpSenseScreen extends Screen {
 		applyScroll();
 
 		// right panel — settings of selected module
-		int rightX = LEFT_X + NAME_WIDTH + TOGGLE_WIDTH + 40;
-		int fieldY = PANEL_TOP + 16;
+		int fieldY = FIELD_TOP;
 		shownSettings = selected.settings();
 		for (Module.Setting setting : shownSettings) {
-			TextFieldWidget field = new TextFieldWidget(this.textRenderer, rightX, fieldY, FIELD_WIDTH, 18, Text.literal(setting.label()));
+			TextFieldWidget field = new TextFieldWidget(this.textRenderer, RIGHT_X, fieldY, FIELD_WIDTH, 18, Text.literal(setting.label()));
 			field.setText(setting.get().get());
 			this.addDrawableChild(field);
 			fields.add(field);
-			fieldY += ROW_HEIGHT + 10;
+			fieldY += FIELD_SPACING;
 		}
 
 		// save button
@@ -160,24 +161,23 @@ public class PvpSenseScreen extends Screen {
 		}
 
 		// right panel header + labels above each field
-		int rightX = LEFT_X + NAME_WIDTH + TOGGLE_WIDTH + 40;
-		context.drawTextWithShadow(this.textRenderer, Text.literal(selected.displayName()), rightX, PANEL_TOP, 0xFFD700);
-		int labelY = PANEL_TOP + 16 - 10;
+		context.drawTextWithShadow(this.textRenderer, Text.literal(selected.displayName()), RIGHT_X, PANEL_TOP, 0xFFD700);
+		int labelY = FIELD_TOP - 10;
 		for (Module.Setting setting : shownSettings) {
-			context.drawTextWithShadow(this.textRenderer, Text.literal(setting.label()), rightX, labelY, 0xAAAAAA);
-			labelY += ROW_HEIGHT + 10;
+			context.drawTextWithShadow(this.textRenderer, Text.literal(setting.label()), RIGHT_X, labelY, 0xAAAAAA);
+			labelY += FIELD_SPACING;
 		}
 		if (shownSettings.isEmpty()) {
-			context.drawTextWithShadow(this.textRenderer, Text.literal("No settings"), rightX, PANEL_TOP + 16, 0x888888);
+			context.drawTextWithShadow(this.textRenderer, Text.literal("No settings"), RIGHT_X, FIELD_TOP, 0x888888);
 		}
 
 		// hover tooltip describing the module under the cursor (Tweakeroo-style)
 		for (int i = 0; i < nameButtons.size(); i++) {
 			ClickableWidget btn = nameButtons.get(i);
 			if (btn.visible && btn.isMouseOver(mouseX, mouseY)) {
-				String desc = mod.moduleManager.all().get(i).description();
+				Text desc = mod.moduleManager.all().get(i).description();
 				context.drawOrderedTooltip(this.textRenderer,
-						this.textRenderer.wrapLines(Text.literal(desc), 220), mouseX, mouseY);
+						this.textRenderer.wrapLines(desc, 220), mouseX, mouseY);
 				break;
 			}
 		}

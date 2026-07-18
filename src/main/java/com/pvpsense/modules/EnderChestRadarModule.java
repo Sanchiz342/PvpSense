@@ -43,11 +43,6 @@ public class EnderChestRadarModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Позначає гравця 'OPEN', коли він відкрив ендер-скриню. Клієнтськи видно лише власне відкриття.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.enderChestRadar;
 	}

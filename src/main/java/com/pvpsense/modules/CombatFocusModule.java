@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -59,11 +60,6 @@ public class CombatFocusModule implements Module {
 	@Override
 	public String displayName() {
 		return "CombatFocus";
-	}
-
-	@Override
-	public String description() {
-		return "Виділяє гравця з найактивнішим обміном ударами червоним світінням і написом FOCUS.";
 	}
 
 	@Override
@@ -117,7 +113,7 @@ public class CombatFocusModule implements Module {
 				best = entry.getKey();
 			}
 		}
-		if (!java.util.Objects.equals(best, focusTarget)) {
+		if (!Objects.equals(best, focusTarget)) {
 			applyFocusTeam(client, best);
 		}
 	}

@@ -3,8 +3,10 @@ package com.pvpsense.core;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.text.Text;
 
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 import java.util.function.DoubleSupplier;
@@ -22,8 +24,14 @@ public interface Module {
 
 	String displayName();
 
-	/** One-line explanation shown as a hover tooltip in the menu. */
-	String description();
+	/**
+	 * One-line explanation shown as a hover tooltip in the menu, resolved from the language files
+	 * as "pvpsense.module.<id>.description" — so adding a module means adding a lang entry, not
+	 * another hardcoded string here.
+	 */
+	default Text description() {
+		return Text.translatable("pvpsense.module." + id() + ".description");
+	}
 
 	boolean isEnabled();
 
@@ -66,6 +74,11 @@ public interface Module {
 				} catch (NumberFormatException ignored) {
 				}
 			});
+		}
+
+		public static Setting ofBoolean(String label, BooleanSupplier get, Consumer<Boolean> set) {
+			return new Setting(label + " (true/false)", () -> String.valueOf(get.getAsBoolean()),
+					text -> set.accept(Boolean.parseBoolean(text.trim())));
 		}
 
 		public static Setting ofString(String label, Supplier<String> get, Consumer<String> set) {

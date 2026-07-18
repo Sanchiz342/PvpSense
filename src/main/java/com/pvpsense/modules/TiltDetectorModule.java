@@ -54,11 +54,6 @@ public class TiltDetectorModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Попереджає на екрані, коли твій K/D у сесії просів нижче історичного середнього.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.tiltDetector;
 	}
@@ -81,16 +76,6 @@ public class TiltDetectorModule implements Module {
 		if (ownName.equals(victim)) sessionDeaths++;
 	}
 
-	@Override
-	public void onDisconnect() {
-		if (sessionKills == 0 && sessionDeaths == 0) return;
-		stats.totalKills += sessionKills;
-		stats.totalDeaths += sessionDeaths;
-		saveStats();
-		sessionKills = 0;
-		sessionDeaths = 0;
-	}
-
 	private double averageKD() {
 		if (stats.totalDeaths == 0) return stats.totalKills > 0 ? stats.totalKills : 1.0;
 		return (double) stats.totalKills / stats.totalDeaths;
@@ -109,6 +94,16 @@ public class TiltDetectorModule implements Module {
 		Text warning = Text.literal("⚠ K/D well below your average — maybe take a break");
 		int x = (context.getScaledWindowWidth() - client.textRenderer.getWidth(warning)) / 2;
 		context.drawTextWithShadow(client.textRenderer, warning, x, 20, 0xFFFF5555);
+	}
+
+	@Override
+	public void onDisconnect() {
+		if (sessionKills == 0 && sessionDeaths == 0) return;
+		stats.totalKills += sessionKills;
+		stats.totalDeaths += sessionDeaths;
+		saveStats();
+		sessionKills = 0;
+		sessionDeaths = 0;
 	}
 
 	private static Stats loadStats() {

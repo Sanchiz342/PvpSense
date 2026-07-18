@@ -37,11 +37,6 @@ public class ProjectileTrackerModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Прогнозує траєкторії стріл і перлів крізь блоки: своє зелене, вороже червоне, стріли помаранчеві.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.projectileTracker;
 	}

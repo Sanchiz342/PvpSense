@@ -40,11 +40,6 @@ public class PeekAssistModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "При страфі підсвічує найближчу стіну збоку — оптимальний кут для піку.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.peekAssist;
 	}

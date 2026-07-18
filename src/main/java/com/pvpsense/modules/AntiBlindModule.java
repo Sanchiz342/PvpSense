@@ -33,11 +33,6 @@ public class AntiBlindModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Піднімає яскравість на максимум під час ефекту сліпоти й повертає назад після нього.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.antiBlind;
 	}

@@ -38,11 +38,6 @@ public class StrafeMirrorModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Малює напівпрозорий слід твоїх останніх позицій — видно власний strafe-патерн.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.strafeMirror;
 	}

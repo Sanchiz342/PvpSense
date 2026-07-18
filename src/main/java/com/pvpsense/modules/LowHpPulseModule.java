@@ -31,11 +31,6 @@ public class LowHpPulseModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Пульсуючий червоний бордер, коли HP нижче порогу. Що менше HP — то швидший пульс.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.lowHpPulse;
 	}

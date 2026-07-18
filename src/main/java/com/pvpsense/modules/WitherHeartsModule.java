@@ -36,11 +36,6 @@ public class WitherHeartsModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Під ефектом Wither лишає звичайні червоні серця замість чорних; опційно — точне число HP.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.witherHearts;
 	}
@@ -53,9 +48,8 @@ public class WitherHeartsModule implements Module {
 	@Override
 	public List<Setting> settings() {
 		return List.of(
-				Setting.ofString("Show actual value (true/false)",
-						() -> String.valueOf(config.witherHeartsShowValue),
-						v -> config.witherHeartsShowValue = Boolean.parseBoolean(v))
+				Setting.ofBoolean("Show actual value",
+						() -> config.witherHeartsShowValue, v -> config.witherHeartsShowValue = v)
 		);
 	}
 

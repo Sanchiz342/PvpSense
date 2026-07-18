@@ -36,11 +36,6 @@ public class NightVisionModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Постійний нічний зір (клієнтський ефект, без частинок та іконки).";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.nightVision;
 	}

@@ -40,11 +40,6 @@ public class VoidProximityAlertModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Підсвічує пурпуром гравців над безоднею (низький Y або немає блоків на 10б вниз).";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.voidProximityAlert;
 	}

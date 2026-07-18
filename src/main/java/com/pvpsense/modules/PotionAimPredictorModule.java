@@ -37,11 +37,6 @@ public class PotionAimPredictorModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Прогнозує політ кинутих зіль і малює сферу сплеску (4б) кольором за типом зілля, крізь блоки.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.potionAimPredictor;
 	}

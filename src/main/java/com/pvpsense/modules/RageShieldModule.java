@@ -36,11 +36,6 @@ public class RageShieldModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Блокує вхідний чат під час бою; після бою показує пропущені повідомлення (опційно).";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.rageShield;
 	}
@@ -54,9 +49,8 @@ public class RageShieldModule implements Module {
 	@Override
 	public List<Setting> settings() {
 		return List.of(
-				Setting.ofString("Show queue after fight (true/false)",
-						() -> String.valueOf(config.rageShieldShowQueue),
-						v -> config.rageShieldShowQueue = Boolean.parseBoolean(v))
+				Setting.ofBoolean("Show queue after fight",
+						() -> config.rageShieldShowQueue, v -> config.rageShieldShowQueue = v)
 		);
 	}
 

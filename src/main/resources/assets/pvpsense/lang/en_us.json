@@ -1,4 +1,31 @@
 {
 	"key.pvpsense.open_menu": "Open PvPSense Menu",
-	"category.pvpsense": "PvPSense"
+	"category.pvpsense": "PvPSense",
+
+	"pvpsense.module.threat_radar.description": "Highlights players moving toward you.",
+	"pvpsense.module.stream_mode.description": "Hides your name behind an alias while streaming software is running.",
+	"pvpsense.module.killfeed_analyst.description": "Marks players in the tab list who just got a kill.",
+	"pvpsense.module.strafe_mirror.description": "Traces your recent positions to reveal your strafe pattern.",
+	"pvpsense.module.engage_sense.description": "Warns when someone off-screen is aiming at you.",
+	"pvpsense.module.tilt_detector.description": "Warns when your session K/D drops below your average.",
+	"pvpsense.module.peek_assist.description": "Marks the nearest wall while strafing.",
+	"pvpsense.module.focus_zone.description": "Fades a red vignette in when you take a hit.",
+	"pvpsense.module.low_hp_pulse.description": "Pulses a red border faster as your health drops.",
+	"pvpsense.module.target_brand.description": "Outlines a target after enough hits.",
+	"pvpsense.module.combat_focus.description": "Marks your most active opponent with a red glow.",
+	"pvpsense.module.jitter_correction.description": "Smooths shaky aim.",
+	"pvpsense.module.enemy_food_level.description": "Estimates nearby players' hunger from their behavior.",
+	"pvpsense.module.projectile_tracker.description": "Predicts arrow and ender pearl paths through blocks.",
+	"pvpsense.module.potion_aim_predictor.description": "Predicts thrown potion paths and splash radius.",
+	"pvpsense.module.trident_return.description": "Traces returning enemy tridents and warns on a near miss.",
+	"pvpsense.module.void_proximity_alert.description": "Marks players standing over the void.",
+	"pvpsense.module.anti_blind.description": "Keeps brightness up while blinded.",
+	"pvpsense.module.nausea_cancel.description": "Removes the nausea screen warp.",
+	"pvpsense.module.ender_chest_radar.description": "Marks players who just opened an ender chest.",
+	"pvpsense.module.low_hp_focus.description": "Hides the hotbar and experience bar at low health.",
+	"pvpsense.module.rage_shield.description": "Silences incoming chat during combat.",
+	"pvpsense.module.throw_preview.description": "Shows where the item in your hand will land.",
+	"pvpsense.module.low_fire.description": "Shrinks the fire overlay to a strip at the screen edge.",
+	"pvpsense.module.night_vision.description": "Grants permanent night vision.",
+	"pvpsense.module.wither_hearts.description": "Keeps hearts red while withered."
 }

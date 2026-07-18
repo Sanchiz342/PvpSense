@@ -37,11 +37,6 @@ public class ThreatRadarModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Підсвічує ворогів, що рухаються прямо на тебе: outline + стрілка над головою.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.threatRadar;
 	}

@@ -16,6 +16,8 @@ import net.minecraft.item.SplashPotionItem;
 import net.minecraft.item.TridentItem;
 import net.minecraft.util.math.Vec3d;
 
+import java.util.List;
+
 /**
  * Shows where your own throw/launch will land while the matching item is in your main hand —
  * splash/lingering potions, ender pearls, tridents. Disappears the instant the item leaves your
@@ -46,11 +48,6 @@ public class ThrowPreviewModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Показує траєкторію кидка/пуску предмета в руці (зілля, перла, тризуб) крізь блоки.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.throwPreview;
 	}
@@ -61,23 +58,13 @@ public class ThrowPreviewModule implements Module {
 	}
 
 	@Override
-	public java.util.List<Setting> settings() {
-		return java.util.List.of(
-				Setting.ofString("Show potions (true/false)",
-						() -> String.valueOf(config.throwPreviewShowPotions),
-						v -> config.throwPreviewShowPotions = Boolean.parseBoolean(v)),
-				Setting.ofString("Show pearls (true/false)",
-						() -> String.valueOf(config.throwPreviewShowPearls),
-						v -> config.throwPreviewShowPearls = Boolean.parseBoolean(v)),
-				Setting.ofString("Show tridents (true/false)",
-						() -> String.valueOf(config.throwPreviewShowTridents),
-						v -> config.throwPreviewShowTridents = Boolean.parseBoolean(v)),
-				Setting.ofString("Show bow (true/false)",
-						() -> String.valueOf(config.throwPreviewShowBow),
-						v -> config.throwPreviewShowBow = Boolean.parseBoolean(v)),
-				Setting.ofString("Show crossbow (true/false)",
-						() -> String.valueOf(config.throwPreviewShowCrossbow),
-						v -> config.throwPreviewShowCrossbow = Boolean.parseBoolean(v))
+	public List<Setting> settings() {
+		return List.of(
+				Setting.ofBoolean("Show potions", () -> config.throwPreviewShowPotions, v -> config.throwPreviewShowPotions = v),
+				Setting.ofBoolean("Show pearls", () -> config.throwPreviewShowPearls, v -> config.throwPreviewShowPearls = v),
+				Setting.ofBoolean("Show tridents", () -> config.throwPreviewShowTridents, v -> config.throwPreviewShowTridents = v),
+				Setting.ofBoolean("Show bow", () -> config.throwPreviewShowBow, v -> config.throwPreviewShowBow = v),
+				Setting.ofBoolean("Show crossbow", () -> config.throwPreviewShowCrossbow, v -> config.throwPreviewShowCrossbow = v)
 		);
 	}
 

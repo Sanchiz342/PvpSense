@@ -40,11 +40,6 @@ public class EngageSenseModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Звук + маркер на краю екрана, коли хтось цілиться в тебе, а він поза твоїм оглядом.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.engageSense;
 	}

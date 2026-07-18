@@ -49,11 +49,6 @@ public class KillFeedAnalystModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Підсвічує в таб-листі гравців, що щойно когось убили (кілька секунд після килу).";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.killFeedAnalyst;
 	}

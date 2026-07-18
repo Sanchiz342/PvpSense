@@ -31,11 +31,6 @@ public class LowFireModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Замінює повноекранний вогонь тонкою смужкою внизу екрана (висота — частка екрана 0..1).";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.lowFire;
 	}

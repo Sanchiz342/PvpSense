@@ -38,11 +38,6 @@ public class StreamModeModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Ховає твій нік за псевдонімом у таб-листі й чаті, коли запущено OBS/Streamlabs/XSplit/Discord. Тільки локально.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.streamMode;
 	}

@@ -41,11 +41,6 @@ public class JitterCorrectionModule implements Module {
 	}
 
 	@Override
-	public String description() {
-		return "Згладжує тремтіння прицілу (moving average по yaw), коли відхилення руху надто велике.";
-	}
-
-	@Override
 	public boolean isEnabled() {
 		return config.jitterCorrection;
 	}
