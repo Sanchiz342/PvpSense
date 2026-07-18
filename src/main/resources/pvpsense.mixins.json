@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.pvpsense.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"client": [
+		"MixinPlayerListEntry",
+		"MixinChatHud",
+		"MixinInGameHud",
+		"MixinEntity",
+		"MixinGameRenderer",
+		"MixinClientPlayNetworkHandler",
+		"MixinInGameOverlayRenderer",
+		"MixinHeartType"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
